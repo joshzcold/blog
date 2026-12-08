@@ -1,0 +1,11 @@
+---
+import Base from "../layouts/Base.astro";
+import { url } from "../consts";
+---
+
+<Base title="Not found">
+  <p class="prompt">cat this-page</p>
+  <h1>404</h1>
+  <p>cat: this-page: No such file or directory</p>
+  <p><a href={url()}>cd ~/posts</a></p>
+</Base>

@@ -1,0 +1,19 @@
+---
+import Base from "../layouts/Base.astro";
+import { url } from "../consts";
+---
+
+<Base title="About" active="about">
+  <p class="prompt">whoami</p>
+  <img class="avatar" src={url("img/joshua.jpg")} alt="Joshua Cold" width="160" height="160" />
+  <p>Hey there 👋 my name is Joshua Cold and I am a devops engineer from Utah.</p>
+  <p>This blog is meant as a knowledge store for me whenever I solve a problem that was really puzzling.</p>
+  <p>Hopefully through an online search these articles will help someone with the same problem.</p>
+  <table>
+    <tbody>
+      <tr><th>github</th><td><a href="https://github.com/joshzcold">github.com/joshzcold</a></td></tr>
+      <tr><th>email</th><td><a href="mailto:joshzcold@gmail.com">joshzcold@gmail.com</a></td></tr>
+      <tr><th>linkedin</th><td><a href="https://linkedin.com/in/joshua-cold-49ab76105">linkedin.com/in/joshua-cold-49ab76105</a></td></tr>
+    </tbody>
+  </table>
+</Base>

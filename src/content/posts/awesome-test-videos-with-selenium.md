@@ -1,8 +1,8 @@
 ---
-layout: post
 title: "Awesome selenium video recording with ffmpeg"
 date: 2021-09-10
-categories: testing selenium video
+description: "Record Selenium test runs side by side with the test console using Xvfb and ffmpeg."
+tags: ["testing", "selenium", "video"]
 ---
 
 **TLDR**: [Script On Github](https://gist.github.com/joshzcold/d40e7ee47749851b6dda32314b5efab9)
@@ -14,7 +14,7 @@ This method that attaches to the background xserver generated when using `xfvb` 
 It will give a side-by-side of the browser interaction as well as your testing console being outputted while testing.
 
 <p align="center">
-<img src="{{site.baseurl}}/assets/img/testVideo.png"
+<img src="/blog/img/testVideo.png"
 style="width: 1000px;"
 >
 </p>

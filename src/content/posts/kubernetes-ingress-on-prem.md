@@ -1,8 +1,8 @@
 ---
-layout: post
 title: "Using Kubernetes Ingress with an On-Prem Cluster For Better URLs Than NodePort"
 date: 2021-09-08
-categories: kubernetes nginx ingress
+description: "Expose on-prem Kubernetes apps on friendly URLs with a wildcard DNS record and ingress instead of NodePort."
+tags: ["kubernetes", "nginx", "ingress"]
 ---
 
 If you start learning kubernetes on-prem you will quickly be confused on exposing your pods using kubernetes services.

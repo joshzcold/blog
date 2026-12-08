@@ -1,0 +1,314 @@
+/* dwm's default palette, monospace everywhere. */
+:root {
+  --bg: #222222;
+  --bg-alt: #1a1a1a;
+  --fg: #bbbbbb;
+  --fg-bright: #eeeeee;
+  --fg-dim: #777777;
+  --accent: #005577;
+  --link: #5fafd7;
+  --border: #333333;
+  --mono: "JetBrains Mono", "Hack Nerd Font", "Hack", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--mono);
+  font-size: 15px;
+  line-height: 1.7;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 80ch;
+  margin: 0 auto;
+  padding: 2.5rem 1rem 4rem;
+}
+
+/* Top bar styled like dwm's tag bar. */
+.bar {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+  line-height: 2rem;
+}
+
+.tags {
+  display: flex;
+}
+
+.tag,
+.title {
+  padding: 0 0.9rem;
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.tag:hover {
+  background: var(--border);
+}
+
+.tag.active {
+  background: var(--accent);
+  color: var(--fg-bright);
+}
+
+.title {
+  color: var(--fg-bright);
+  font-weight: 700;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 80ch;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1rem;
+  border-top: 1px solid var(--border);
+  color: var(--fg-dim);
+  font-size: 0.85rem;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--fg-bright);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--fg-bright);
+  line-height: 1.3;
+  margin: 2.2rem 0 0.8rem;
+}
+
+h1 {
+  font-size: 1.6rem;
+  margin-top: 0;
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+h2::before {
+  content: "## ";
+  color: var(--accent);
+  filter: brightness(1.8);
+}
+
+h3 {
+  font-size: 1.05rem;
+}
+
+h3::before {
+  content: "### ";
+  color: var(--accent);
+  filter: brightness(1.8);
+}
+
+p,
+ul,
+ol,
+table,
+pre {
+  margin: 0 0 1.1rem;
+}
+
+strong {
+  color: var(--fg-bright);
+}
+
+hr {
+  border: 0;
+  border-top: 1px dashed var(--border);
+  margin: 2rem 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Code */
+code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+}
+
+:not(pre) > code {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 0.05em 0.35em;
+  color: var(--fg-bright);
+}
+
+pre {
+  padding: 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 0;
+  line-height: 1.5;
+  font-size: 0.85rem;
+}
+
+/* Shiki sets an inline background; match the site instead. */
+.astro-code {
+  background-color: var(--bg-alt) !important;
+}
+
+/* Tables */
+table {
+  border-collapse: collapse;
+  display: block;
+  overflow-x: auto;
+  font-size: 0.9rem;
+}
+
+th,
+td {
+  border: 1px solid var(--border);
+  padding: 0.35rem 0.8rem;
+  text-align: left;
+}
+
+th {
+  background: var(--bg-alt);
+  color: var(--fg-bright);
+}
+
+blockquote {
+  margin: 0 0 1.1rem;
+  padding-left: 1rem;
+  border-left: 3px solid var(--border);
+  color: var(--fg-dim);
+}
+
+/* Post list */
+.post-list {
+  list-style: none;
+  padding: 0;
+}
+
+.post-list > li {
+  display: grid;
+  grid-template-columns: 11ch 1fr;
+  gap: 0 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+.post-list time {
+  color: var(--fg-dim);
+}
+
+.post-list a {
+  color: var(--fg-bright);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.post-list a:hover {
+  color: var(--link);
+}
+
+.post-list p {
+  grid-column: 2;
+  margin: 0.2rem 0 0;
+  color: var(--fg-dim);
+  font-size: 0.9rem;
+}
+
+.post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0;
+  margin: 0.4rem 0 0;
+  list-style: none;
+  font-size: 0.8rem;
+  color: var(--fg-dim);
+}
+
+.post-tags li::before {
+  content: "#";
+  color: var(--accent);
+  filter: brightness(1.8);
+}
+
+.post-list .post-tags {
+  grid-column: 2;
+}
+
+/* Post header */
+.post-meta {
+  color: var(--fg-dim);
+  font-size: 0.9rem;
+  margin-bottom: 2rem;
+}
+
+.prompt {
+  color: var(--fg-dim);
+  margin-bottom: 1.5rem;
+}
+
+.prompt::before {
+  content: "❯ ";
+  color: var(--accent);
+  filter: brightness(1.8);
+}
+
+.avatar {
+  display: block;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  margin: 0 auto 1.5rem;
+  object-fit: cover;
+}
+
+@media (max-width: 600px) {
+  html {
+    font-size: 14px;
+  }
+
+  .post-list > li {
+    grid-template-columns: 1fr;
+  }
+
+  .post-list p,
+  .post-list .post-tags {
+    grid-column: 1;
+  }
+
+  .title {
+    display: none;
+  }
+}

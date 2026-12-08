@@ -1,0 +1,23 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import { url, formatDate } from "../consts";
+
+const posts = (await getCollection("posts")).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<Base active="posts">
+  <p class="prompt">ls -t posts/</p>
+  <ul class="post-list">
+    {posts.map((post) => (
+      <li>
+        <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+        <a href={url(`posts/${post.id}/`)}>{post.data.title}</a>
+        <p>{post.data.description}</p>
+        <ul class="post-tags">
+          {post.data.tags.map((tag) => <li>{tag}</li>)}
+        </ul>
+      </li>
+    ))}
+  </ul>
+</Base>
